@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pesanan Lukisan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #0a0a0f, #0f3c7a);
+      color: white;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 10px;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 30px;
+	    font-style: Arial;
+		transform: skew(-13deg);
+		letter-spacing: 2px;
+		color: #00d4ff;
+		padding: 30px;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 50px;
+    }
+    .left {
+      max-width: 50%;
+    }
+    .left h2 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    .left p {
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .form {
+      width: 80%;
+    }
+    .form-group {
+      position: relative;
+      margin: 10px 0;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px 10px 10px 40px; /* ruang untuk ikon */
+      border: none;
+      border-radius: 5px;
+    }
+    .form-group span {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+    }
+    .form input[type="file"] {
+      margin: 10px 0;
+    }
+    /* Baris sejajar */
+    .form-row {
+      display: flex;
+      gap: 80px; /* jarak antar kolom */
+    }
+    .form-row .form-group:first-child {
+      flex: 1; /* kolom Ukuran lebih lebar */
+    }
+    .form-row .form-group:last-child {
+      flex: 1; /* kolom WA lebih sempit */
+    }
+    .form button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .form button:hover {
+      background: #0056b3;
+    }
+    .left small {
+      display: block;
+      margin-top: 15px;
+      color: #ccc;
+    }
+    .right img {
+      max-width: 650px;
+      border-radius: 10px;
+    }
+    .admin {
+      display: none;
+      text-align: center;
+      padding: 50px;
+    }
+    .admin h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .admin p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .admin a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 20px;
+      background: #ef6c00;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .admin a:hover {
+      background: #c75a00;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">HIDAYATULLAH_ART</div>
+    <nav>
+      <a href="#">HOME</a>
+      <a href="#">ABOUT</a>
+      <a href="#">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Landing Page -->
+  <div class="container" id="landing">
+    <div class="left">
+      <h2>Pesan Lukisan Custom</h2>
+      <p>
+        Abadikan momen berharga Anda dalam bentuk karya seni yang penuh makna.  
+        Kami menghadirkan lukisan potret dari foto pilihan Anda, dengan sentuhan detail yang elegan dan kualitas galeri.  
+        Tentukan ukuran sesuai keinginan, unggah foto terbaik Anda, dan biarkan kami mengubahnya menjadi karya seni abadi.
+      </p>
+
+      <div class="form">
+        <!-- Kolom Name dengan ikon -->
+        <div class="form-group">
+          <span>👤</span>
+          <input type="text" placeholder="Name" id="name">
+        </div>
+
+        <!-- Upload Foto -->
+        <input type="file" id="foto" accept="image/*">
+
+        <!-- Kolom sejajar: Ukuran & WA -->
+        <div class="form-row">
+          <div class="form-group">
+            <span>📏</span>
+            <input type="text" placeholder="Ukuran & Deskripsi" id="ukuran">
+          </div>
+          <div class="form-group">
+            <span>📱</span>
+            <input type="text" placeholder="No. Whats App" id="wa">
+          </div>
+        </div>
+
+        <!-- Tombol -->
+        <button onclick="goAdmin()">Kirim</button>
+      </div>
+      <small>www.hidayatullah_art.com</small>
+    </div>
+    <div class="right">
+      <img src="sketsawajah.jpeg" alt="Contoh lukisan">
+    </div>
+  </div>
+
+  <!-- Admin Page -->
+  <div class="admin" id="admin">
+    <h2>Terima kasih sudah memesan lukisan😊🙏✨</h2>
+    <p>Semoga Anda puas dengan hasilnya.<br>
+       Kami akan segera menghubungi Anda untuk detail lebih lanjut.</p>
+    <a href="#" onclick="goLanding()">Kembali ke Beranda</a>
+  </div>
+
+  <script>
+    function goAdmin() {
+      document.getElementById("landing").style.display = "none";
+      document.getElementById("admin").style.display = "block";
+    }
+    function goLanding() {
+      document.getElementById("admin").style.display = "none";
+      document.getElementById("landing").style.display = "flex";
+    }
+  </script>
+</body>
+</html>
